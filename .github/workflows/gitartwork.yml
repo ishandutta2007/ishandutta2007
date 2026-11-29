@@ -13,7 +13,7 @@ jobs:
       - uses: hasheramin5-cyber/ContribArt@v1
         with:
           user_name: ishandutta2007
-          text: I have interests in HPC/Generative AI/Quantum Computing
+          text: Interestd in Generative AI/Quantum Computing
       - name: Commit and push generated SVG
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"

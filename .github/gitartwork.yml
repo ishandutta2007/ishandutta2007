@@ -1,0 +1,22 @@
+name: Generate ContribArt SVG
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Make ContribArt SVG
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hasheramin5-cyber/ContribArt@v1
+        with:
+          user_name: ishandutta2007
+          text: HASHER
+      - name: Commit and push generated SVG
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Update ContribArt SVG" && git push)
